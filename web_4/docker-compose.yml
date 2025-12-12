@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    container_name: drink_sales_backend
+    restart: unless-stopped
+    environment:
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+    expose:
+      - '5000'
+    volumes:
+      # Исходный код только для чтения, данные для записи
+      - ./:/app:ro
+      - ./data:/app/data:rw
+      - ./logs:/app/logs:rw
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  nginx:
+    image: nginx:stable-alpine
+    container_name: drink_sales_nginx
+    ports:
+      - '8080:80'  # Изменён порт на 8080 чтобы не конфликтовать
+    depends_on:
+      backend:
+        condition: service_healthy
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./static:/usr/share/nginx/html/static:ro
+      - ./sitepart/static:/usr/share/nginx/html/sitepart/static:ro
+    restart: unless-stopped
+
+networks:
+  default:
+    name: drink_sales_network

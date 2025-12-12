@@ -1,0 +1,56 @@
+:root{
+  /* Palette: Sapphire background + Desert Peach accents */
+  --bg: #051F45; /* Sapphire (background) */
+  --panel: #041635;
+  --accent1: #F2C4CD; /* Desert Peach (accents / text) */
+  --accent2: #eabec6;
+  --muted: rgba(242,196,205,0.55);
+  --text: #F2C4CD;
+}
+
+body{
+  margin:0; padding:0 1.25rem 2rem; font-family:'Montserrat', system-ui, -apple-system, 'Segoe UI';
+  background: var(--bg);
+  color: var(--text);
+}
+
+header{ display:flex; gap:1rem; align-items:center; padding:1.25rem 0 }
+
+/* Kuromi hero layout */
+.kuromi-hero{ display:flex; justify-content:space-between; align-items:center; position:relative; z-index:60 }
+.kuromi-left{ display:flex; gap:0.9rem; align-items:center }
+.kuromi-right{ position:relative; width:140px; height:120px }
+.kuromi-img{ max-width:140px; max-height:120px; display:block; border-radius:12px; border:1px solid rgba(255,255,255,0.06); background:transparent; box-shadow:0 8px 22px rgba(0,0,0,0.4); }
+
+/* stars (metallic twinkle) */
+.kuromi-stars{ position:absolute; right:-18px; top:-8px; display:flex; gap:6px }
+.kuromi-stars .star{ width:14px; height:14px; display:inline-block; border-radius:2px; transform:rotate(25deg); background: linear-gradient(180deg, var(--accent1), var(--accent2)); box-shadow:0 1px 6px rgba(168,138,237,0.08); animation: twinkle 2.6s infinite ease-in-out }
+.kuromi-stars .star:nth-child(2){ transform:scale(0.85) rotate(10deg); animation-delay:0.2s }
+.kuromi-stars .star:nth-child(3){ transform:scale(0.7) rotate(-12deg); animation-delay:0.6s }
+.kuromi-stars .star:nth-child(4){ transform:scale(0.9) rotate(6deg); animation-delay:1s }
+.kuromi-stars .star:nth-child(5){ transform:scale(0.6) rotate(-4deg); animation-delay:1.6s }
+@keyframes twinkle{ 0%,100%{ opacity:0.7; transform:scale(1) rotate(25deg) } 50%{ opacity:1; transform:scale(1.12) rotate(25deg) } }
+
+.controls{ display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; margin-bottom:1rem }
+
+select, button{ padding:0.4rem 0.6rem; border-radius:6px; border:none }
+button{ background:var(--accent1); color:#fff; font-weight:700; box-shadow:0 6px 18px rgba(33,40,66,0.08); transition: background 0.15s, transform 0.12s; border-radius:8px; padding:0.45rem 0.7rem }
+button:hover{ background:var(--accent2); transform:translateY(-2px) }
+button:disabled{ opacity:0.6 }
+
+#competitionsTable{ width:100%; border-collapse:separate; border-spacing:0; background:transparent; box-shadow:none; border-radius:8px; overflow:hidden; border:1px solid rgba(16,24,40,0.06); }
+
+#competitionsTable th, #competitionsTable td{ padding:0.7rem 0.9rem; text-align:left; }
+#competitionsTable thead{ background:transparent; }
+#competitionsTable thead th{ color:var(--text); font-size:0.97rem; font-weight:800; }
+
+#competitionsTable tbody tr{ border-bottom:1px solid rgba(255,255,255,0.03) }
+#competitionsTable tbody tr:hover{ background: rgba(33,40,66,0.03) }
+
+/* accent cells */
+.accent-cell{ background: var(--accent1); color:#fff; font-weight:700; border-radius:6px; padding:0.4rem; box-shadow:0 2px 8px rgba(33,40,66,0.08); }
+
+footer{ margin-top:2rem; text-align:center; color:var(--muted) }
+
+/* responsive */
+@media (max-width:900px){ #competitionsTable td:nth-child(4), #competitionsTable th:nth-child(4), #competitionsTable td:nth-child(5), #competitionsTable th:nth-child(5){ display:none } }

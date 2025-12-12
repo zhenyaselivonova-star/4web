@@ -1,0 +1,109 @@
+swagger: "2.0"
+info:
+  title: "Drink Sales API"
+  description: "API для учёта продаж напитков с полной документацией OpenAPI"
+  version: "1.0.0"
+  contact:
+    name: "Drink Sales Team"
+host: "localhost:5000"
+basePath: "/api"
+schemes:
+  - "http"
+  - "https"
+consumes:
+  - "application/json"
+produces:
+  - "application/json"
+paths:
+  # Пути будут автоматически добавлены из декораторов @swag_from
+definitions:
+  Sale:
+    type: "object"
+    required:
+      - id
+      - drink_name
+      - drink_type
+      - location
+      - date
+    properties:
+      id:
+        type: "string"
+        example: "sale-a1b2c3d4"
+        description: "Уникальный идентификатор продажи"
+      drink_name:
+        type: "string"
+        example: "Coca-Cola 0.5л"
+        description: "Название напитка"
+      drink_type:
+        type: "string"
+        example: "газированный"
+        description: "Тип напитка"
+      category:
+        type: "string"
+        example: "прохладительный"
+        description: "Категория напитка"
+      location:
+        type: "string"
+        example: "ТЦ Афимолл"
+        description: "Место продажи"
+      date:
+        type: "string"
+        format: "date"
+        example: "2024-05-15"
+        description: "Дата продажи в формате YYYY-MM-DD"
+      price_rub:
+        type: "number"
+        format: "float"
+        example: 120.5
+        description: "Цена в рублях"
+      quantity_sold:
+        type: "integer"
+        example: 10
+        description: "Количество проданных единиц"
+      total_revenue:
+        type: "number"
+        format: "float"
+        example: 1205.0
+        description: "Общая выручка"
+      customer_count:
+        type: "integer"
+        example: 1
+        description: "Количество клиентов"
+      payment_method:
+        type: "string"
+        example: "карта"
+        enum:
+          - "наличные"
+          - "карта"
+          - "онлайн"
+        description: "Способ оплаты"
+      profit_margin_percent:
+        type: "number"
+        format: "float"
+        example: 30.5
+        description: "Процент маржи прибыли"
+      top_selling_hour:
+        type: "integer"
+        minimum: 0
+        maximum: 23
+        example: 14
+        description: "Час пиковых продаж"
+      created_at:
+        type: "string"
+        format: "date-time"
+        example: "2024-05-15T10:30:00Z"
+        description: "Время создания записи"
+      updated_at:
+        type: "string"
+        format: "date-time"
+        example: "2024-05-15T11:30:00Z"
+        description: "Время последнего обновления"
+tags:
+  - name: "Sales"
+    description: "Операции с продажами напитков"
+  - name: "Statistics"
+    description: "Статистические данные и отчёты"
+  - name: "Reports"
+    description: "Отчёты по продажам"
+  - name: "Testing"
+    description: "Тестовые эндпоинты"

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Sports Competitions Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('sitepart.static', filename='css/dashboard.css') }}" />
+</head>
+<body>
+    <header class="hero kuromi-hero">
+        <div class="kuromi-left">
+            <div class="gi-badge">
+                <strong style="font-size:18px;letter-spacing:1px;color:#fff">Kuromi</strong>
+            </div>
+            <div>
+                <div class="site-title">Sports Competitions</div>
+                <div class="site-sub">Простой интерфейс для просмотра данных с API — Kuromi theme.</div>
+            </div>
+        </div>
+        <!-- Kuromi image removed here to keep only the main site's Kuromi near competitions -->
+    </header>
+    <section class="controls">
+        <label>
+            Sort by:
+            <select id="sortField">
+                <option value="year">year</option>
+                <option value="name">name</option>
+                <option value="tier">tier</option>
+                <option value="participants">participants</option>
+                <option value="matches">matches</option>
+                <option value="attendance">attendance</option>
+                <option value="prize_pool_musd">prize_pool_musd</option>
+            </select>
+        </label>
+        <label>
+            Order:
+            <select id="sortOrder">
+                <option value="asc">asc</option>
+                <option value="desc">desc</option>
+            </select>
+        </label>
+        <button id="reloadBtn">Reload</button>
+    </section>
+    <section>
+        <table id="competitionsTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Year</th>
+                    <th>Tier</th>
+                    <th>Discipline</th>
+                    <th>Location</th>
+                    <th>Participants</th>
+                    <th>Matches</th>
+                    <th>Attendance</th>
+                    <th>Prize Pool (M USD)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="10">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    <footer>
+        <small>Swagger docs доступны по адресу <a href="/apidocs" target="_blank" rel="noopener">/apidocs</a>.</small>
+    </footer>
+    <script src="{{ url_for('sitepart.static', filename='js/dashboard.js') }}" defer></script>
+</body>
+</html>

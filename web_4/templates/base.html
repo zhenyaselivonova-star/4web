@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Drink Sales{% endblock %}</title>
+
+    <!-- Простые стили -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #051F45;
+            color: #F2C4CD;
+            line-height: 1.6;
+        }
+        nav {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            border-bottom: 1px solid rgba(242, 196, 205, 0.1);
+        }
+        nav a {
+            color: #F2C4CD;
+            text-decoration: none;
+            margin-right: 1rem;
+            padding: 0.5rem;
+        }
+        nav a:hover {
+            background: rgba(242, 196, 205, 0.1);
+            border-radius: 4px;
+        }
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .btn {
+            background: #F2C4CD;
+            color: #051F45;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .btn.ghost {
+            background: transparent;
+            border: 1px solid #F2C4CD;
+            color: #F2C4CD;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(242, 196, 205, 0.1);
+        }
+        th {
+            background: rgba(242, 196, 205, 0.05);
+            font-weight: bold;
+        }
+        tr:hover {
+            background: rgba(242, 196, 205, 0.03);
+        }
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid rgba(242, 196, 205, 0.1);
+            border-radius: 8px;
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <nav>
+        <a href="/">Главная</a>
+        <a href="/api/drink_sales" target="_blank">API (JSON)</a>
+        <a href="/api/test" target="_blank">Тест API</a>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Chart.js для графиков -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "sale-202405-coca-cola-0.5л-a1b2c3d4",
+    "drink_name": "Coca-Cola 0.5л",
+    "drink_type": "газированный",
+    "category": "прохладительный",
+    "location": "ТЦ 'Афимолл', 1 этаж",
+    "date": "2024-05-15",
+    "price_rub": 120.5,
+    "quantity_sold": 150,
+    "total_revenue": 18075.0,
+    "customer_count": 145,
+    "profit_margin_percent": 30.5,
+    "top_selling_hour": 14,
+    "payment_method": "карта"
+  },
+  {
+    "id": "sale-202405-яблочный-сок-e5f6g7h8",
+    "drink_name": "Яблочный сок 1л",
+    "drink_type": "сок",
+    "category": "прохладительный",
+    "location": "Супермаркет 'Пятёрочка'",
+    "date": "2024-05-16",
+    "price_rub": 89.99,
+    "quantity_sold": 85,
+    "total_revenue": 7649.15,
+    "customer_count": 80,
+    "profit_margin_percent": 25.0,
+    "top_selling_hour": 18,
+    "payment_method": "наличные"
+  },
+  {
+    "id": "sale-202405-латте-i9j0k1l2",
+    "drink_name": "Латте средний",
+    "drink_type": "кофе",
+    "category": "горячий",
+    "location": "Кофейня 'Starbucks'",
+    "date": "2024-05-17",
+    "price_rub": 250.0,
+    "quantity_sold": 65,
+    "total_revenue": 16250.0,
+    "customer_count": 60,
+    "profit_margin_percent": 40.0,
+    "top_selling_hour": 10,
+    "payment_method": "карта"
+  }
+]
